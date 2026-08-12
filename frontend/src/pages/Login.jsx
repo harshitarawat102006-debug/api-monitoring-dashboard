@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Zap } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import GoogleSignInButton from "../components/GoogleSignInButton";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -25,6 +26,16 @@ export default function Login() {
     }
   };
 
+  const handleGoogle = async (credential) => {
+    setError("");
+    try {
+      await loginWithGoogle(credential);
+      navigate("/");
+    } catch (err) {
+      setError(err.response?.data?.message || "Google sign-in failed");
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-sm animate-fadeInUp">
@@ -38,6 +49,16 @@ export default function Login() {
         <div className="bg-surface border border-border rounded-xl p-6">
           <h1 className="font-display font-semibold text-lg mb-1">Welcome back</h1>
           <p className="text-sm text-ink-muted mb-6">Log in to check on your monitors.</p>
+
+          <div className="mb-5">
+            <GoogleSignInButton onCredential={handleGoogle} text="signin_with" />
+          </div>
+
+          <div className="flex items-center gap-3 mb-5">
+            <div className="h-px bg-border flex-1" />
+            <span className="text-xs text-ink-faint">or</span>
+            <div className="h-px bg-border flex-1" />
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>

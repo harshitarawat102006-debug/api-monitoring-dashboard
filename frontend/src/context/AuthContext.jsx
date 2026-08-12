@@ -18,17 +18,28 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const { data } = await api.post("/auth/login", { email, password });
+    const userData = { name: data.name, email: data.email, userId: data.userId, plan: data.plan || "free" };
     localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify({ name: data.name, email: data.email, userId: data.userId }));
-    setUser({ name: data.name, email: data.email, userId: data.userId });
+    localStorage.setItem("user", JSON.stringify(userData));
+    setUser(userData);
     return data;
   };
 
   const signup = async (name, email, password) => {
     const { data } = await api.post("/auth/signup", { name, email, password });
+    const userData = { name: data.name, email: data.email, userId: data.userId, plan: data.plan || "free" };
     localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify({ name: data.name, email: data.email, userId: data.userId }));
-    setUser({ name: data.name, email: data.email, userId: data.userId });
+    localStorage.setItem("user", JSON.stringify(userData));
+    setUser(userData);
+    return data;
+  };
+
+  const loginWithGoogle = async (credential) => {
+    const { data } = await api.post("/auth/google", { credential });
+    const userData = { name: data.name, email: data.email, userId: data.userId, plan: data.plan || "free" };
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(userData));
+    setUser(userData);
     return data;
   };
 
@@ -47,7 +58,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout, updateUser }}>
+    <AuthContext.Provider value={{ user, loading, login, signup, loginWithGoogle, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

@@ -11,7 +11,17 @@
 
 **🔗 Live Demo:** [api-monitoring-dashboard-two.vercel.app](https://api-monitoring-dashboard-two.vercel.app/)
 **🔗 Backend Health Check:** [wakeful-backend.onrender.com/api/health](https://wakeful-backend.onrender.com/api/health)
+**Demo Login:** `name - demo / demo@wakeful.com` / `demo1234`
 
+> ⚠️ **Note:** The backend runs on a free tier, so the first load may take 30-50 seconds while the server wakes up.
+
+## 📸 Screenshots
+
+### Dashboard
+![Dashboard](dashboard.png)
+
+### Incidents
+![Incidents](incidents.png)
 ---
 
 ## 📖 Overview
